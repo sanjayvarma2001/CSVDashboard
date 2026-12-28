@@ -1,8 +1,6 @@
 "use client";
 import React from "react";
 import {
-  BarChart,
-  Bar,
   LineChart,
   Line,
   ScatterChart,
@@ -52,7 +50,6 @@ export default function VisualizationsView({ data }: any) {
   const key2 = numericKeys[1] || numericKeys[0];
 
   const sampleData = numericData
-    .slice(0, 10)
     .map((row: any, i: number) => ({ index: i + 1, ...row }));
 
   return (
@@ -64,16 +61,15 @@ export default function VisualizationsView({ data }: any) {
         </span>
       </div>
 
-      {/* Bar Chart */}
       <div className="bg-white/60 backdrop-blur-3xl p-8 rounded-[32px] border border-white shadow-sm">
         <h3 className="text-[14px] font-semibold text-[#3c4043] mb-6">
           Distribution: {key1}
         </h3>
         <ResponsiveContainer width="100%" height={300}>
-          <BarChart data={sampleData}>
+          <ScatterChart margin={{ top: 20, right: 20, bottom: 20, left: 20 }}>
             <CartesianGrid strokeDasharray="3 3" stroke="#e8e8e8" />
-            <XAxis dataKey="index" />
-            <YAxis />
+            <XAxis dataKey="index" name="Row" type="number" />
+            <YAxis dataKey={key1} name={key1} />
             <Tooltip
               contentStyle={{
                 backgroundColor: "#ffffff",
@@ -81,12 +77,11 @@ export default function VisualizationsView({ data }: any) {
                 borderRadius: "8px",
               }}
             />
-            <Bar dataKey={key1} fill="#1a73e8" radius={[8, 8, 0, 0]} />
-          </BarChart>
+            <Scatter data={sampleData} fill="#1a73e8" />
+          </ScatterChart>
         </ResponsiveContainer>
       </div>
 
-      {/* Line Chart */}
       {numericKeys.length > 1 && (
         <div className="bg-white/60 backdrop-blur-3xl p-8 rounded-[32px] border border-white shadow-sm">
           <h3 className="text-[14px] font-semibold text-[#3c4043] mb-6">
@@ -126,7 +121,6 @@ export default function VisualizationsView({ data }: any) {
         </div>
       )}
 
-      {/* Scatter Chart for Outliers */}
       {numericKeys.length > 1 && (
         <div className="bg-white/60 backdrop-blur-3xl p-8 rounded-[32px] border border-white shadow-sm">
           <h3 className="text-[14px] font-semibold text-[#3c4043] mb-6">
@@ -155,8 +149,7 @@ export default function VisualizationsView({ data }: any) {
       )}
 
       <div className="text-[12px] text-slate-500 p-4 bg-slate-50/50 rounded-xl">
-        📊 Showing first 10 records for clarity. Full dataset contains{" "}
-        {data.length} records.
+        📊 Showing {sampleData.length} records.
       </div>
     </div>
   );
