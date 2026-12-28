@@ -1,9 +1,10 @@
 from models.report import Report
 from services.llm import get_gemini_insights
 
+n=1000
 
 def analysis(df,filename):
-    raw_data = df.head(10).to_dict(orient="records")
+    raw_data = df.head(n).to_dict(orient="records")
     stats = df.describe(include="all").to_json()
     ai_insights = get_gemini_insights(stats)
 
